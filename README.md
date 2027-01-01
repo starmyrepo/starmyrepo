@@ -1,15 +1,6 @@
-# Hi there, I'm starmyrepo
+# Welcome Stalker!
 
-I build small projects, automation scripts, and interactive experiments on GitHub.
-
----
-
-### Current Focus
-- **Exploring:** [Add what you're learning or building right now]
-- **Stack:** [Add your languages and tools, e.g., JavaScript, Node.js, Git, HTML/CSS]
-- **Repositories:** Check my pinned repos below for active projects.
-
----
+I build small projects which might get deleted after i lose my interest
 
 ### Play Tic-Tac-Toe
 
