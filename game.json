@@ -1,17 +1,7 @@
 {
-  "board": [
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    ""
-  ],
-  "lastMove": "Board reset for a fresh round!",
-  "winsX": 1,
+  "board": ["", "", "", "", "", "", "", "", ""],
+  "lastMove": "No moves yet — pick a square to start!",
+  "winsX": 0,
   "winsO": 0,
   "draws": 0,
   "roundOver": false

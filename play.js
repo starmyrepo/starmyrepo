@@ -49,7 +49,7 @@ function botMove(b) {
 function squareLink(index, label) {
   const title = encodeURIComponent(`ttt-move:${index}`);
   const body = encodeURIComponent("Submitting this issue makes your Tic-Tac-Toe move.");
-  return `[${label}](https://github.com/${owner}/${repo}/issues/new?title=${title}&body=${body})`;
+  return `<a href="https://github.com/${owner}/${repo}/issues/new?title=${title}&body=${body}">${label}</a>`;
 }
 
 if (issueTitle === "ttt-reset") {
@@ -91,29 +91,48 @@ if (issueTitle === "ttt-reset") {
 fs.writeFileSync(statePath, JSON.stringify(state, null, 2) + "\n");
 
 function renderCell(i) {
-  if (state.board[i] === "X") return `<img src="./assets/x.svg" alt="X" width="24" height="24" />`;
-  if (state.board[i] === "O") return `<img src="./assets/o.svg" alt="O" width="24" height="24" />`;
-  if (state.roundOver) return `${i + 1}`;
-  return squareLink(i, `${i + 1}`);
+  const cellAttrs = `align="center" width="76" height="76"`;
+  if (state.board[i] === "X") {
+    return `<td ${cellAttrs}><img src="./assets/x.svg" alt="X" width="28" height="28" /></td>`;
+  }
+  if (state.board[i] === "O") {
+    return `<td ${cellAttrs}><img src="./assets/o.svg" alt="O" width="28" height="28" /></td>`;
+  }
+  if (state.roundOver) {
+    return `<td ${cellAttrs}>${i + 1}</td>`;
+  }
+  return `<td ${cellAttrs}>${squareLink(i, `${i + 1}`)}</td>`;
 }
 
 const resetUrl = `https://github.com/${owner}/${repo}/issues/new?title=${encodeURIComponent("ttt-reset")}&body=${encodeURIComponent("Reset the Tic-Tac-Toe board.")}`;
 
 const boardSection = [
-  `Status: **${state.lastMove}**`,
+  `### **Status: ${state.lastMove}**`,
   ``,
-  `| | | |`,
-  `|:---:|:---:|:---:|`,
-  `| ${renderCell(0)} | ${renderCell(1)} | ${renderCell(2)} |`,
-  `| ${renderCell(3)} | ${renderCell(4)} | ${renderCell(5)} |`,
-  `| ${renderCell(6)} | ${renderCell(7)} | ${renderCell(8)} |`,
+  `<table>`,
+  `  <tr>`,
+  `    ${renderCell(0)}`,
+  `    ${renderCell(1)}`,
+  `    ${renderCell(2)}`,
+  `  </tr>`,
+  `  <tr>`,
+  `    ${renderCell(3)}`,
+  `    ${renderCell(4)}`,
+  `    ${renderCell(5)}`,
+  `  </tr>`,
+  `  <tr>`,
+  `    ${renderCell(6)}`,
+  `    ${renderCell(7)}`,
+  `    ${renderCell(8)}`,
+  `  </tr>`,
+  `</table>`,
   ``,
-  `You: **${state.winsX}** — Bot: **${state.winsO}** — Draws: **${state.draws}** | [Reset Board](${resetUrl})`
+  `#### **You: ${state.winsX} — Bot: ${state.winsO} — Draws: ${state.draws} | [Reset Board](${resetUrl})**`
 ].join("\n");
 
 let readme = fs.existsSync(readmePath)
   ? fs.readFileSync(readmePath, "utf8")
-  : "# Hi there, I'm starmyrepo\n\n<!-- GAME:START -->\n<!-- GAME:END -->\n";
+  : "<!-- GAME:START -->\n<!-- GAME:END -->\n";
 const startTag = "<!-- GAME:START -->";
 const endTag = "<!-- GAME:END -->";
 
