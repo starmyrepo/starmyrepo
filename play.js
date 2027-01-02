@@ -7,7 +7,18 @@ const issueNumber = process.env.ISSUE_NUMBER;
 const statePath = "game.json";
 const readmePath = "README.md";
 
-const state = JSON.parse(fs.readFileSync(statePath, "utf8"));
+const defaultState = {
+  board: ["", "", "", "", "", "", "", "", ""],
+  lastMove: "No moves yet — pick a square to start!",
+  winsX: 0,
+  winsO: 0,
+  draws: 0,
+  roundOver: false
+};
+
+const rawState = fs.existsSync(statePath) ? JSON.parse(fs.readFileSync(statePath, "utf8")) : defaultState;
+const state = { ...defaultState, ...rawState };
+
 const WIN_LINES = [
   [0, 1, 2], [3, 4, 5], [6, 7, 8],
   [0, 3, 6], [1, 4, 7], [2, 5, 8],
@@ -23,13 +34,16 @@ function checkWinner(b) {
 
 function resetBoard() {
   state.board = ["", "", "", "", "", "", "", "", ""];
+  state.roundOver = false;
+  state.lastMove = "Board reset for a fresh round!";
 }
 
 function botMove(b) {
-  const empty = b.map((v, i) => (v === "" ? i : -1)).filter(i => i !== -1);
-  if (empty.length === 0) return;
-  const pick = empty[Math.floor(Math.random() * empty.length)];
-  b[pick] = "O";
+  const idx = b.findIndex(v => v === "");
+  if (idx !== -1) {
+    b[idx] = "O";
+  }
+  return idx;
 }
 
 function squareLink(index, label) {
@@ -40,41 +54,46 @@ function squareLink(index, label) {
 
 if (issueTitle === "ttt-reset") {
   resetBoard();
-  state.lastMove = "Board reset for a fresh round!";
 } else if (/^ttt-move:[0-8]$/.test(issueTitle)) {
   const idx = Number(issueTitle.split(":")[1]);
-  if (state.board[idx] !== "") {
-    state.lastMove = `Square ${idx + 1} was already taken — pick an open square.`;
+  if (state.roundOver) {
+    state.lastMove = "Round finished — click Reset Board to start a new game.";
+  } else if (state.board[idx] !== "") {
+    state.lastMove = `Square ${idx + 1} is already taken — pick an open square.`;
   } else {
     state.board[idx] = "X";
     let result = checkWinner(state.board);
+    let botIdx = -1;
 
     if (!result) {
-      botMove(state.board);
+      botIdx = botMove(state.board);
       result = checkWinner(state.board);
     }
 
     if (result === "X") {
       state.winsX += 1;
-      state.lastMove = "You (X) won the round! Board reset for the next challenger.";
-      resetBoard();
+      state.roundOver = true;
+      state.lastMove = "You (X) won! Click Reset Board to play again.";
     } else if (result === "O") {
       state.winsO += 1;
-      state.lastMove = "Bot (O) won the round! Board reset for the next challenger.";
-      resetBoard();
+      state.roundOver = true;
+      state.lastMove = "Bot (O) won! Click Reset Board to play again.";
     } else if (result === "DRAW") {
       state.draws += 1;
-      state.lastMove = "It's a draw! Board reset for the next challenger.";
-      resetBoard();
+      state.roundOver = true;
+      state.lastMove = "It's a draw! Click Reset Board to play again.";
     } else {
-      state.lastMove = `You played square ${idx + 1} (X) and the bot replied (O).`;
+      state.lastMove = `You played ${idx + 1} (X), bot played ${botIdx + 1} (O).`;
     }
   }
 }
 
+fs.writeFileSync(statePath, JSON.stringify(state, null, 2) + "\n");
+
 function renderCell(i) {
   if (state.board[i] === "X") return `<img src="./assets/x.svg" alt="X" width="24" height="24" />`;
   if (state.board[i] === "O") return `<img src="./assets/o.svg" alt="O" width="24" height="24" />`;
+  if (state.roundOver) return `${i + 1}`;
   return squareLink(i, `${i + 1}`);
 }
 

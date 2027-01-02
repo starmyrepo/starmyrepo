@@ -3,5 +3,6 @@
   "lastMove": "No moves yet — pick a square to start!",
   "winsX": 0,
   "winsO": 0,
-  "draws": 0
+  "draws": 0,
+  "roundOver": false
 }
