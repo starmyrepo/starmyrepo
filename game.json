@@ -1,18 +1,18 @@
 {
   "board": [
-    "X",
-    "O",
-    "O",
-    "",
-    "X",
     "",
     "",
     "",
-    "X"
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
   ],
-  "lastMove": "You (X) won! Click Reset Board to play again.",
+  "lastMove": "Board reset for a fresh round!",
   "winsX": 1,
   "winsO": 0,
   "draws": 0,
-  "roundOver": true
+  "roundOver": false
 }
