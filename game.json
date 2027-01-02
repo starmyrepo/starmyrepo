@@ -8,11 +8,11 @@
     "",
     "",
     "",
-    ""
+    "X"
   ],
-  "lastMove": "You played 5 (X), bot played 3 (O).",
-  "winsX": 0,
+  "lastMove": "You (X) won! Click Reset Board to play again.",
+  "winsX": 1,
   "winsO": 0,
   "draws": 0,
-  "roundOver": false
+  "roundOver": true
 }
