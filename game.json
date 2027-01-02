@@ -1,6 +1,16 @@
 {
-  "board": ["", "", "", "", "", "", "", "", ""],
-  "lastMove": "No moves yet — pick a square to start!",
+  "board": [
+    "X",
+    "O",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "lastMove": "You played 1 (X), bot played 2 (O).",
   "winsX": 0,
   "winsO": 0,
   "draws": 0,
