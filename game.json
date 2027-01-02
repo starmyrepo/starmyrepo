@@ -2,15 +2,15 @@
   "board": [
     "X",
     "O",
+    "O",
     "",
-    "",
-    "",
+    "X",
     "",
     "",
     "",
     ""
   ],
-  "lastMove": "You played 1 (X), bot played 2 (O).",
+  "lastMove": "You played 5 (X), bot played 3 (O).",
   "winsX": 0,
   "winsO": 0,
   "draws": 0,
